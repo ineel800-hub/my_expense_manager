@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#153c32"><meta name="description" content="Private offline personal expense manager">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<title>My Expense Manager</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div><div class="eyebrow">PERSONAL FINANCE</div><h1>My Expense Manager</h1></div><button id="installBtn" class="ghost" hidden>Install</button></header>
+<nav class="tabs" aria-label="Main navigation">
+<button class="tab active" data-page="home">Overview</button><button class="tab" data-page="daily">Daily budget</button><button class="tab" data-page="transactions">Transactions</button><button class="tab" data-page="savings">Savings</button><button class="tab" data-page="reports">Reports</button><button class="tab" data-page="settings">Settings</button>
+</nav>
+<main>
+<section id="home" class="page active">
+<div class="welcome"><div><div class="eyebrow" id="cycleLabel">CURRENT SALARY CYCLE</div><h2 id="cycleDates">Set your salary date</h2><p id="cycleHint" class="muted">Your records stay on this device.</p></div><button class="primary" data-go="transactions">＋ Add expense</button></div>
+<div class="cards">
+<article class="metric"><span>Income</span><strong id="incomeTotal">₹0</strong></article>
+<article class="metric"><span>Expenses</span><strong id="expenseTotal">₹0</strong></article>
+<article class="metric"><span>Available balance</span><strong id="balanceTotal">₹0</strong></article>
+<article class="metric accent"><span>Savings wallet</span><strong id="walletTotal">₹0</strong></article>
+</div>
+<div class="panel"><div class="panel-head"><h3>Today</h3><span id="todayDate" class="muted"></span></div><div class="today-grid"><div><span class="muted">Daily budget</span><b id="todayBudget">Not set</b></div><div><span class="muted">Spent</span><b id="todaySpent">₹0</b></div><div><span class="muted">Remaining</span><b id="todayRemaining">₹0</b></div></div><div class="progress"><i id="todayProgress"></i></div><button class="text-btn" data-go="daily">Manage today's budget →</button></div>
+<div class="panel"><div class="panel-head"><h3>Recent transactions</h3><button class="text-btn" data-go="transactions">View all →</button></div><div id="recentList" class="list empty">No transactions yet.</div></div>
+</section>
+<section id="daily" class="page">
+<div class="page-title"><div><div class="eyebrow">DAILY CONTROL</div><h2>Daily budget</h2><p class="muted">Each date has its own budget. Unspent money does not roll into tomorrow automatically.</p></div></div>
+<div class="panel">
+<label for="dailyDate">Choose date</label><input type="date" id="dailyDate">
+<div class="form-row"><div><label for="dailyAmount">Budget for this day (₹)</label><input id="dailyAmount" type="number" min="0" step="1" placeholder="e.g. 800"></div><button id="saveDaily" class="primary align-end">Save budget</button></div>
+<div class="cards compact"><article class="metric"><span>Budget</span><strong id="dBudget">₹0</strong></article><article class="metric"><span>Spent</span><strong id="dSpent">₹0</strong></article><article class="metric"><span>Remaining</span><strong id="dRemaining">₹0</strong></article></div>
+<div class="progress"><i id="dProgress"></i></div>
+<div class="panel-head"><h3>Transactions on this date</h3><button class="text-btn" id="dailyAdd">＋ Add</button></div><div id="dailyTx" class="list empty">No expenses for this date.</div>
+<div class="close-box"><h3>Daily closing & savings</h3><p class="muted">Remaining is calculated automatically. Transfer only after reviewing the day's entries.</p><div class="form-row"><div><label for="saveAmount">Amount to transfer (₹)</label><input id="saveAmount" type="number" min="0" step="1"></div><button id="confirmSaving" class="primary align-end">Confirm transfer</button></div><p id="transferStatus" class="muted small"></p></div>
+</div>
+</section>
+<section id="transactions" class="page">
+<div class="page-title"><div><div class="eyebrow">MONEY IN / MONEY OUT</div><h2>Transactions</h2><p class="muted">Manually record each expense or income.</p></div></div>
+<div class="panel">
+<h3 id="txFormTitle">Add transaction</h3>
+<form id="txForm">
+<input type="hidden" id="txId">
+<div class="form-row"><div><label for="txType">Type</label><select id="txType"><option value="EXPENSE">Expense</option><option value="INCOME">Income</option></select></div><div><label for="txAmount">Amount (₹)</label><input id="txAmount" type="number" min="0.01" step="0.01" required placeholder="0.00"></div></div>
+<div class="form-row"><div><label for="txDate">Date</label><input id="txDate" type="date" required></div><div><label for="txCategory">Category</label><select id="txCategory"></select></div></div>
+<div class="form-row"><div><label for="txPayment">Payment mode</label><select id="txPayment"><option>Cash</option><option>UPI</option><option>Card</option><option>Bank transfer</option><option>Other</option></select></div><div><label for="txDescription">Description</label><input id="txDescription" maxlength="100" placeholder="What was it for?"></div></div>
+<div class="actions"><button class="primary" type="submit">Save transaction</button><button class="ghost" type="button" id="cancelEdit" hidden>Cancel edit</button></div>
+</form></div>
+<div class="panel"><div class="panel-head"><h3>All transactions</h3><span id="txCount" class="muted"></span></div><div class="form-row"><div><label for="filterFrom">From</label><input id="filterFrom" type="date"></div><div><label for="filterTo">To</label><input id="filterTo" type="date"></div></div><div class="form-row"><div><label for="filterCategory">Category</label><select id="filterCategory"><option value="">All categories</option></select></div><div><label for="filterType">Type</label><select id="filterType"><option value="">All</option><option value="EXPENSE">Expenses</option><option value="INCOME">Income</option></select></div></div><div id="txList" class="list empty">No transactions yet.</div></div>
+</section>
+<section id="savings" class="page">
+<div class="page-title"><div><div class="eyebrow">SET ASIDE, ON YOUR TERMS</div><h2>Savings wallet</h2><p class="muted">A tracking balance, not a bank account or actual money transfer.</p></div></div>
+<div class="panel wallet"><span class="muted">Current tracked savings</span><strong id="savingsBalance">₹0</strong><p class="muted">Add money manually or review daily transfers below.</p><div class="form-row"><div><label for="manualSave">Manual adjustment (₹)</label><input id="manualSave" type="number" step="0.01" placeholder="Positive to add, negative to reduce"></div><button class="primary align-end" id="manualSaveBtn">Add adjustment</button></div></div>
+<div class="panel"><h3>Transfer history</h3><div id="savingList" class="list empty">No savings transfers yet.</div></div>
+</section>
+<section id="reports" class="page">
+<div class="page-title"><div><div class="eyebrow">UNDERSTAND YOUR SPENDING</div><h2>Reports</h2></div></div>
+<div class="panel"><h3>Current salary cycle</h3><div id="reportCycle" class="muted"></div><div id="categoryReport" class="list empty"></div></div>
+<div class="panel"><h3>Cycle history</h3><div id="cycleHistory" class="list empty">No salary cycles yet.</div></div>
+</section>
+<section id="settings" class="page">
+<div class="page-title"><div><div class="eyebrow">YOUR RULES</div><h2>Settings</h2><p class="muted">Data is stored locally in this browser on this device.</p></div></div>
+<div class="panel"><h3>Salary cycle</h3><label for="salaryDate">Date salary received / new cycle starts</label><input type="date" id="salaryDate"><label for="salaryIncome">Monthly salary / income (₹)</label><input type="number" id="salaryIncome" min="0" step="0.01" placeholder="e.g. 32000"><button class="primary full" id="saveSalary">Save salary cycle</button><p class="small muted">Changing the date closes the current cycle and starts a new one. Existing transactions remain attached to their original cycle.</p></div>
+<div class="panel"><h3>Default daily budget</h3><label for="defaultDaily">Default amount (₹)</label><input type="number" id="defaultDaily" min="0" step="1"><button class="primary full" id="saveDefault">Save default</button><p class="small muted">New dates will be prefilled with this amount. Previously saved daily budgets will not change.</p></div>
+<div class="panel"><h3>Category budgets for current cycle</h3><p class="muted small">Set a fixed budget for each category in this salary cycle.</p><div id="categoryBudgetForm"></div><button class="primary full" id="saveCategoryBudgets">Save category budgets</button></div>
+<div class="panel"><h3>Categories</h3><div id="categorySettings"></div><div class="form-row"><div><label for="newCategory">New category</label><input id="newCategory" maxlength="30" placeholder="e.g. Medicines"></div><button class="primary align-end" id="addCategory">Add</button></div></div>
+<div class="panel"><h3>Backup & restore</h3><p class="muted small">Export a JSON backup regularly. Keep it somewhere safe. Restore replaces the current app data.</p><div class="actions"><button class="primary" id="exportBackup">Export backup</button><label class="file-btn">Restore backup<input type="file" id="restoreBackup" accept="application/json"></label></div><button class="ghost full danger" id="resetData">Delete all local data</button></div>
+</section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body></html>
