@@ -7,7 +7,7 @@
 <title>My Expense Manager</title><link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="top"><div><div class="eyebrow">PERSONAL FINANCE</div><h1>My Expense Manager</h1></div><button id="installBtn" class="ghost" hidden>Install</button></header>
+<header class="top"><div><div class="eyebrow">PERSONAL FINANCE</div><h1>My Expense Manager</h1></div><div class="top-actions"><button id="privacyBtn" class="ghost" type="button">Hide data</button><button id="lockBtn" class="ghost" type="button">Lock</button><button id="installBtn" class="ghost" hidden>Install</button></div></header>
 <nav class="tabs" aria-label="Main navigation">
 <button class="tab active" data-page="home">Overview</button><button class="tab" data-page="daily">Daily budget</button><button class="tab" data-page="transactions">Transactions</button><button class="tab" data-page="savings">Savings</button><button class="tab" data-page="reports">Reports</button><button class="tab" data-page="settings">Settings</button>
 </nav>
@@ -63,9 +63,20 @@
 <div class="panel"><h3>Default daily budget</h3><label for="defaultDaily">Default amount (₹)</label><input type="number" id="defaultDaily" min="0" step="1"><button class="primary full" id="saveDefault">Save default</button><p class="small muted">New dates will be prefilled with this amount. Previously saved daily budgets will not change.</p></div>
 <div class="panel"><h3>Category budgets for current cycle</h3><p class="muted small">Set a fixed budget for each category in this salary cycle.</p><div id="categoryBudgetForm"></div><button class="primary full" id="saveCategoryBudgets">Save category budgets</button></div>
 <div class="panel"><h3>Categories</h3><div id="categorySettings"></div><div class="form-row"><div><label for="newCategory">New category</label><input id="newCategory" maxlength="30" placeholder="e.g. Medicines"></div><button class="primary align-end" id="addCategory">Add</button></div></div>
+<div class="panel"><h3>Security & privacy</h3><p class="muted small">PIN-protected access, automatic locking after one minute of inactivity, and privacy mode. Financial data is encrypted in this browser on this device.</p><button class="ghost full" id="changePin">Change PIN</button><button class="ghost full" id="lockNowSettings">Lock app now</button></div>
 <div class="panel"><h3>Backup & restore</h3><p class="muted small">Export a JSON backup regularly. Keep it somewhere safe. Restore replaces the current app data.</p><div class="actions"><button class="primary" id="exportBackup">Export backup</button><label class="file-btn">Restore backup<input type="file" id="restoreBackup" accept="application/json"></label></div><button class="ghost full danger" id="resetData">Delete all local data</button></div>
 </section>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
+<div id="securityGate" class="security-gate">
+  <div class="security-card">
+    <div class="security-mark">🔐</div><div class="eyebrow">PRIVATE FINANCE</div>
+    <h2 id="gateTitle">Protect your expense data</h2><p id="gateText" class="muted">Create a PIN to encrypt and protect your existing records on this device.</p>
+    <label for="pinInput">4–6 digit PIN</label><input id="pinInput" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" placeholder="Enter PIN">
+    <div id="confirmPinWrap"><label for="pinConfirm">Confirm PIN</label><input id="pinConfirm" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" placeholder="Re-enter PIN"></div>
+    <button id="gateSubmit" class="primary full">Protect my data</button><p id="gateError" class="gate-error" aria-live="polite"></p>
+    <p class="small muted">Keep your PIN safe. If you forget it, encrypted records cannot be recovered without a backup.</p>
+  </div>
+</div>
 <script src="app.js"></script>
 </body></html>
